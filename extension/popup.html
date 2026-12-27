@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sumtiko Quick Add</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="language.js"></script>
+</head>
+<body>
+  <header class="hdr">
+    <div class="brand">
+      <img src="icons/icon-48.png" width="28" height="28" alt="">
+      <div>
+        <strong id="workspace-name">Sumtiko</strong>
+        <small id="status-text">Looking for open workspaces…</small>
+      </div>
+    </div>
+    <a class="open-link" href="https://sumtiko.softnove.com" target="_blank" rel="noopener">Open ↗</a>
+  </header>
+
+  <div id="auth-banner" class="auth-banner hidden">
+    <p>Open a signed-in workspace in this Chrome profile, then open Quick Add again.</p>
+    <a class="btn primary full" href="https://sumtiko.softnove.com" target="_blank" rel="noopener">Open workspaces</a>
+  </div>
+
+  <form id="quick-form" class="form hidden" autocomplete="off">
+    <label class="field"><span>Open workspace</span><select id="workspace" required></select></label>
+    <div class="type-grid" id="type-grid">
+      <button type="button" class="pill active" data-type="expense">− Expense</button>
+      <button type="button" class="pill" data-type="income">+ Income</button>
+      <button type="button" class="pill" data-type="wishlist">★ Wishlist</button>
+      <button type="button" class="pill" data-type="bizIncome" id="pill-biz-in">+ Biz Sale</button>
+      <button type="button" class="pill" data-type="bizExpense" id="pill-biz-out">− Biz Cost</button>
+      <button type="button" class="pill" data-type="debt">↘ Loan Pay</button>
+    </div>
+
+    <label class="field">
+      <span>Description</span>
+      <input id="title" name="title" type="text" placeholder="e.g. Lunch, Internet bill, Book order" maxlength="120" required autofocus>
+    </label>
+
+    <div class="row2">
+      <label class="field">
+        <span id="money">Amount</span>
+        <input id="amount" name="amount" type="number" min="0.01" step="0.01" placeholder="0" required>
+      </label>
+      <label class="field">
+        <span>Account</span>
+        <select id="account" name="account">
+        </select>
+      </label>
+    </div>
+
+    <label class="field hidden" id="biz-wrap">
+      <span>Business</span>
+      <select id="business" name="business"></select>
+    </label>
+
+    <label class="field hidden" id="loan-wrap">
+      <span>Loan</span>
+      <select id="loan" name="loan"></select>
+    </label>
+
+    <label class="field" id="cat-wrap">
+      <span>Category</span>
+      <select id="category" name="category"></select>
+    </label>
+
+    <label class="field">
+      <span>Note (optional)</span>
+      <input id="note" name="note" type="text" placeholder="Short note" maxlength="300">
+    </label>
+
+    <div id="feedback" class="feedback hidden" role="status"></div>
+
+    <button id="submit-btn" type="submit" class="btn primary full">Save Entry</button>
+  </form>
+
+  <script src="popup.js"></script>
+</body>
+</html>
