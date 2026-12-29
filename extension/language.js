@@ -6,6 +6,8 @@ const UI=(()=>{
   "Quick Add for Chrome":"Chrome-এর জন্য Quick Add",
   "Record an expense or income while you are on another website. Quick Add saves it to your open Sumtiko workspace. It is free.":"অন্য ওয়েবসাইটে থেকেও আয় বা খরচ লিখুন। Quick Add সেটি আপনার খোলা Sumtiko ওয়ার্কস্পেসে সেভ করে। এটি ফ্রি।",
   "Get the Chrome extension":"Chrome এক্সটেনশনটি নিন",
+  "Languages":"ভাষা",
+  "This page is in many languages. The app itself is in English and Bangla.":"এই পেজটি অনেক ভাষায় আছে। অ্যাপটি চলে বাংলা ও ইংরেজিতে।",
   "Budgets":"বাজেট",
   "Savings goals":"সঞ্চয়ের লক্ষ্য",
   "Your money,":"আয় আর ব্যয়।",
@@ -41,7 +43,7 @@ const UI=(()=>{
   "Do I need to connect a bank?":"ব্যাংক যুক্ত করতে হবে?",
   "No. You enter balances and transactions yourself. Sumtiko never asks for a bank password or card number.":"না। ব্যালেন্স আর লেনদেন আপনি নিজে লিখবেন। Sumtiko কখনো ব্যাংকের পাসওয়ার্ড বা কার্ড নম্বর চায় না।",
   "Which currencies and languages can I use?":"কোন মুদ্রা ও ভাষা ব্যবহার করা যায়?",
-  "Choose from 11 currencies, including US dollars, euros, pounds, rupees and taka. The app is in English and Bangla.":"টাকা, ডলার, ইউরো, পাউন্ড, রুপিসহ ১১টি মুদ্রা আছে। অ্যাপটি বাংলা ও ইংরেজিতে চলে।",
+  "Use the currency of any country and change it in Settings. Earlier records keep their own currency. The app is in English and Bangla.":"যেকোনো দেশের মুদ্রা ব্যবহার করতে পারেন, সেটিংসে বদলাতেও পারেন। আগের হিসাব আগের মুদ্রাতেই থাকে। অ্যাপটি বাংলা ও ইংরেজিতে চলে।",
   "Your personal ledger is yours alone. Other people only see a shared space if you create one and invite them.":"আপনার ব্যক্তিগত খাতা শুধু আপনার। আপনি শেয়ারড খাতা খুলে আমন্ত্রণ জানালে তবেই অন্যরা সেই খাতা দেখতে পারবেন।",
   "Productivity and human growth, starting with your money.":"প্রোডাক্টিভিটি ও মানুষের উন্নতি, শুরুটা টাকার হিসাব দিয়ে।",
   "Budget limit reached (100%+)":"বাজেট শেষ (১০০% বা বেশি)",
@@ -592,7 +594,13 @@ const UI=(()=>{
   "Receivable":"পাওনা",
   "Expected loan return":"ধার ফেরত পাওয়ার কথা",
   "No limit":"সীমা নেই",
-  "Currency is locked while historical amounts exist; changing currency does not convert existing records.":"আগের লেনদেন থাকলে মুদ্রা বদলানো যায় না। মুদ্রা বদলালে পুরোনো অঙ্ক রূপান্তর হয় না।",
+  "Records keep the currency they were added in. Nothing is converted.":"যে মুদ্রায় হিসাব লিখেছেন, সেটি সেই মুদ্রাতেই থাকে। কোনো রূপান্তর হয় না।",
+  "Change currency":"মুদ্রা বদলান",
+  "Choose currency":"মুদ্রা বেছে নিন",
+  "Search by country, currency or code":"দেশ, মুদ্রা বা কোড লিখে খুঁজুন",
+  "No currency found":"কোনো মুদ্রা পাওয়া যায়নি",
+  "Try the country name in English or the three-letter code.":"দেশের নাম ইংরেজিতে অথবা তিন অক্ষরের কোড লিখে দেখুন।",
+  "Currency changed":"মুদ্রা বদলানো হয়েছে",
   "Record transaction":"লেনদেন লিখুন",
   "Transaction type":"লেনদেনের ধরন",
   "Destination account":"যে অ্যাকাউন্টে যাবে",
@@ -1075,6 +1083,12 @@ const UI=(()=>{
   "Rename business":"ব্যবসার নাম বদলান",
   "Inactive":"নিষ্ক্রিয়",
   "Activate":"সক্রিয় করুন",
+  "Notifications":"নোটিফিকেশন",
+  "Due soon":"সময় কাছে",
+  "New":"নতুন",
+  "Notifications, something new":"নোটিফিকেশন, নতুন আছে",
+  "Nothing needs your attention":"এখন কিছু করার নেই",
+  "Bills, loans and budgets that need you will show here.":"কোনো বিল, ধার বা বাজেটের সময় হলে এখানে দেখা যাবে।",
   "Bill alerts":"বিলের নোটিফিকেশন",
   "No results":"কিছু পাওয়া যায়নি",
   "View details":"বিস্তারিত দেখুন",
@@ -1177,7 +1191,6 @@ const UI=(()=>{
   "Keep at least one active business.":"অন্তত একটি ব্যবসা সক্রিয় রাখুন।",
   "At least one business is required.":"অন্তত একটি ব্যবসা থাকতে হবে।",
   "Enter at least one payment account.":"পেমেন্টের জন্য অন্তত একটি অ্যাকাউন্ট দিন।",
-  "Export and reset before changing a currency with existing historical amounts.":"আগের হিসাব থাকলে মুদ্রা বদলানোর আগে এক্সপোর্ট করে রিসেট করুন।",
   "Clear the opening balance before removing an account.":"অ্যাকাউন্ট সরানোর আগে শুরুর ব্যালেন্স শূন্য করুন।",
   "Local copy saved to cloud":"এই ডিভাইসের কপি ক্লাউডে রাখা হয়েছে",
   "Download":"ডাউনলোড",
@@ -1279,7 +1292,8 @@ const UI=(()=>{
  };
  const key='sumtiko.language';
  let lang;
- try{lang=localStorage.getItem(key)}catch{}
+ // The cookie is the newest choice: the language menu of the front page writes only that.
+ try{lang=/(?:^|; )lang=(bn|en)(?:;|$)/.exec(document.cookie)?.[1]||localStorage.getItem(key)}catch{}
  // Until a language is chosen: Bangla for a Bangla browser or a clock in Bangladesh, English elsewhere.
  if(lang!=='bn'&&lang!=='en')lang=typeof navigator!=='undefined'&&(navigator.languages||[]).some(x=>/^bn\b/i.test(x))||Intl.DateTimeFormat().resolvedOptions().timeZone==='Asia/Dhaka'?'bn':'en';
  const attributes=['src','title','aria-label','placeholder','data-label','alt'];
@@ -1288,8 +1302,13 @@ const UI=(()=>{
   if(lang==='en'||typeof value!=='string')return value;
   const v=value.trim().replace(/\s+/g,' ');
   if(!v||v.length>2000)return value;
-  const exact=Object.hasOwn(bn,v)?bn[v]:phrase(v);
+  const exact=Object.hasOwn(bn,v)?bn[v]:labelled(v)||phrase(v);
   return exact?value.replace(value.trim(),()=>exact):value;
+ }
+ // The dictionary writes money labels with BDT. Any other currency code takes its place.
+ function labelled(v){
+  const code=v.match(/(?:^Planned |\()([A-Z]{3})(?=\)$|;|$)/)?.[1],key=code&&v.replace(code,'BDT');
+  return code&&Object.hasOwn(bn,key)?bn[key].replace('BDT',code):'';
  }
  function phrase(v){
   if(v.endsWith(' budget')&&Object.hasOwn(bn,v.slice(0,-7)))return bn[v.slice(0,-7)]+' বাজেট';
@@ -1299,7 +1318,11 @@ const UI=(()=>{
    if(match)return format(...match.slice(1));
   }
  }
+ // The signs that F.format writes: ৳ $ CA$ KWD kr FCFA and the like.
+ const sign='(?:[A-Z]{0,3}\\p{Sc}|F\\sCFA|FCFA|CFPF|[A-Z]{3}(?=\\s)|(?:Fr\\.|Cg\\.|Kz|KM|Bs|Kč|kr|Ft|Rp|CF|FG|Rs|RM|RF|Ar|zł|lei|Db|ZK|[KLPQR])(?=\\s))',amount='-?'+sign+'?\\s?-?\\d';
  const patterns=[
+  [/^You see only (\S+) records\. New entries here are in \S+\.$/,c=>'শুধু '+c+'-র হিসাব দেখছেন। এখানে নতুন যা লিখবেন তা '+c+'-তে থাকবে।'],
+  [/^These changes are in (\S+)\. .+$/,c=>'এই পরিবর্তনগুলো '+c+'-র হিসাবের। আগে পেজের উপর থেকে '+c+' বেছে নিন।'],
   [/^(.+), (\d+) events?$/, (date,n)=>date+', '+n+'টি কাজ'],
   [/^(\d+) owned$/,n=>'নিজস্ব '+n+'টি'],
   [/^(\d+) joined$/,n=>'সদস্য '+n+'টিতে'],
@@ -1372,11 +1395,11 @@ const UI=(()=>{
   [/^View all (\d+)$/,n=>'সব '+n+'টি দেখুন'],
   [/^\((.+) left\)$/,x=>'(বাকি '+x+')'],
   [/^\((.+) over\)$/,x=>'('+x+' বেশি)'],
-  [/^([৳$€£₹\d].*) left$/,x=>'বাকি '+x],
-  [/^([৳$€£₹\d].*) over$/,x=>x+' বেশি'],
+  [RegExp('^('+amount+'.*) left$','u'),x=>'বাকি '+x],
+  [RegExp('^('+amount+'.*) over$','u'),x=>x+' বেশি'],
   [/^([\d.]+)% used$/,x=>x+'% খরচ হয়েছে'],
   [/^(.+) spent of (.+) planned$/,(x,y)=>y+' বাজেটের '+x+' খরচ হয়েছে'],
-  [/^Plan ([৳$€£₹\d].*)$/,x=>'বাজেট '+x],
+  [RegExp('^Plan ('+amount+'.*)$','u'),x=>'বাজেট '+x],
   [/^Target: (.+)$/,x=>'লক্ষ্য: '+text(x)],
   [/^Target date: (.+)$/,x=>'লক্ষ্যের তারিখ: '+text(x)],
   [/^(· )?(.+) → (.+)$/,(dot,x,y)=>(dot||'')+text(x)+' → '+text(y)],
@@ -1398,8 +1421,10 @@ const UI=(()=>{
   [/^([^,]+), (.+)$/, (x,y)=>Object.hasOwn(bn,x)?bn[x]+', '+y:undefined]
  ];
  // Money, dates and counts, but not a phone or account number, and nothing a person wrote.
- const justNumbers=/^(?!\s*\+?\d{5,}\s*$)[\s\d৳$€£₹.,:%+\-−–—/·()~≈↗↘×KM\u0980-\u09ff]*\d[\s\d৳$€£₹.,:%+\-−–—/·()~≈↗↘×KM\u0980-\u09ff]*$/;
- const digits=value=>value.replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+ const plain='(?:'+sign+'|[\\s\\d.,:%+\\-−–—/·()~≈↗↘×KM\\u0980-\\u09ff])*';
+ const justNumbers=RegExp('^(?!\\s*\\+?\\d{5,}\\s*$)'+plain+'\\d'+plain+'$','u');
+ // A phone number and a name such as D1 keep their digits.
+ const digits=value=>value.replace(/\+\d(?:[ ()-]*\d){8,}|\b0(?:[ -]?\d){10}\b|[A-Za-z]\d+|\d/g,x=>x.length>1?x:'০১২৩৪৫৬৭৮৯'[x]);
  function translate(node){
   const el=node.nodeType===3?node.parentElement:node;
   if(!el?.closest||el.closest('script,style,[translate="no"],.chat-body,#workspace-name')||(node.nodeType===3&&el.tagName==='TEXTAREA'))return;
@@ -1438,7 +1463,7 @@ const UI=(()=>{
  }
  // The public pages have one button, for the other language.
  function offerOther(){
-  for(const el of document.querySelectorAll('.lang')){
+  for(const el of document.querySelectorAll('button.lang')){
    el.dataset.language=lang==='bn'?'en':'bn';
    el.querySelector('span').textContent=lang==='bn'?'English':'Bangla';
   }
@@ -1446,7 +1471,11 @@ const UI=(()=>{
  function select(next,save=true){
   if(!['bn','en'].includes(next)||lang===next)return;
   lang=next;
-  if(save)try{localStorage.setItem(key,lang)}catch{}
+  if(save){
+   try{localStorage.setItem(key,lang)}catch{}
+   // The front page has an address for each language: the server opens the chosen one.
+   document.cookie='lang='+lang+'; Path=/; Max-Age=31536000; Secure; SameSite=Lax';
+  }
   document.documentElement.lang=lang;
   document.dispatchEvent(new Event('sumtiko-language'));
   for(const el of document.querySelectorAll('.top-inner .language-picker'))el.outerHTML=picker(true);

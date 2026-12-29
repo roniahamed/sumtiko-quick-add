@@ -19,7 +19,7 @@ async function workspaceAction(expected,entry){
  const loans=(state.state.debts||[]).filter(d=>Finance.debtRemaining(state.state,d.id)>0)
   .map(d=>({id:d.id,name:d.lender}));
  if(Finance.legacyDebtRemaining(state.state)>0)loans.unshift({id:'',name:state.state.debtName||'Personal loan'});
- if(!entry)return {...identity,language:document.documentElement.lang,name:prefs.appName,currency:prefs.currency,accounts:state.state.accounts,
+ if(!entry)return {...identity,language:document.documentElement.lang,name:prefs.appName,currency:prefs.currency,smallest:Finance.digits?1/10**Finance.digits(prefs.currency):.01,accounts:state.state.accounts,
   categories,businesses,loans,shortId:state.account.slice(0,6)};
  if(state.conflict||state.busy||document.querySelector('dialog[open]'))return {error:'Finish editing or syncing in Sumtiko first.'};
  const {type,title,amount,note,account,category,business}=entry;
@@ -81,6 +81,7 @@ function chooseWorkspace(){
  el('loan').replaceChildren(...info.loans.map(loan=>new Option(loan.name,loan.id)));
  if(!info.loans.length)el('loan').add(new Option('No outstanding loans',''));
  el('money').textContent='Amount ('+info.currency+')';
+ el('amount').min=el('amount').step=info.smallest;
  el('feedback').classList.add('hidden');
  chooseType('expense');
  el('title').focus();
