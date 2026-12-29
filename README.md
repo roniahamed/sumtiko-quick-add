@@ -15,7 +15,9 @@ A free Chrome extension for [Sumtiko](https://sumtiko.softnove.com). Record an e
 - Business sales and costs
 - Loan payments
 
-Quick Add is in English and Bangla. It follows the language of your workspace.
+Quick Add is in 40 languages and opens in the language of your browser. If your workspace is in Bangla, Quick Add is in Bangla too. Category names stay in English, as in Sumtiko.
+
+The install steps in your language are on [sumtiko.softnove.com](https://sumtiko.softnove.com/).
 
 ## Install
 

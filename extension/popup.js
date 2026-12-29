@@ -43,6 +43,20 @@ async function workspaceAction(expected,entry){
 }
 
 const el=id=>document.getElementById(id);
+const browser=popupLanguage(navigator.language);
+const say=text=>!UI.bn&&browser&&WORDS[browser][ENGLISH.indexOf(text)]||text;
+// The fixed texts of the page, with the signs before and after the words.
+const fixed=[...document.querySelectorAll('[placeholder]')].map(node=>[node,'placeholder',node.placeholder]);
+for(const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);walk.nextNode();)fixed.push([walk.currentNode,'data',walk.currentNode.data]);
+function paint(code){
+ for(const [node,key,english] of fixed){
+  const [,before,words,after]=/^([−+★↘] )?([^]*?)( ↗)?$/.exec(english);
+  if(ENGLISH.includes(words))node[key]=(before??'')+(WORDS[code]?.[ENGLISH.indexOf(words)]??words)+(after??'');
+ }
+ if(code)document.documentElement.lang={zh:'zh-Hans','zh-tw':'zh-Hant'}[code]??code;
+ document.documentElement.dir=['ar','fa','he','ur'].includes(code)?'rtl':'ltr';
+}
+if(!UI.bn)paint(browser);
 const form=el('quick-form'),picker=el('workspace'),save=el('submit-btn');
 let choices=[],selected=null,type='expense',saving=false;
 function options(select,values){
@@ -59,7 +73,7 @@ function lock(){
  form.replaceChildren();
  form.classList.add('hidden');
  el('auth-banner').classList.remove('hidden');
- el('status-text').textContent='Open a workspace to continue';
+ el('status-text').textContent=say('Open a workspace to continue');
 }
 function chooseType(value){
  type=value;
@@ -75,12 +89,15 @@ function chooseWorkspace(){
  form.reset();picker.selectedIndex=index;
  selected=choices[index];
  const info=selected.info;
+ // language.js turns only English into Bangla.
+ if(info.language==='bn'&&!UI.bn)paint('');
  UI.select(info.language,false);
+ if(!UI.bn)paint(browser);
  options(el('account'),info.accounts);
  options(el('business'),info.businesses);
  el('loan').replaceChildren(...info.loans.map(loan=>new Option(loan.name,loan.id)));
- if(!info.loans.length)el('loan').add(new Option('No outstanding loans',''));
- el('money').textContent='Amount ('+info.currency+')';
+ if(!info.loans.length)el('loan').add(new Option(say('No outstanding loans'),''));
+ el('money').textContent=say('Amount')+' ('+info.currency+')';
  el('amount').min=el('amount').step=info.smallest;
  el('feedback').classList.add('hidden');
  chooseType('expense');
@@ -104,7 +121,7 @@ form.onsubmit=async e=>{
   if(!selected)return;
   if(!result)return lock();
   feedback.className='feedback '+(result.error?'err':'ok');
-  feedback.textContent=result.error||result.message;
+  feedback.textContent=say(result.error||result.message);
   if(!result.error){
    for(const id of ['amount','title','note'])el(id).value='';
    el('title').focus();
@@ -125,8 +142,8 @@ async function open(){
  if(!choices.length)return lock();
  options(picker,choices.map(({info})=>info.name+' · '+info.shortId));
  form.classList.remove('hidden');
- el('status-text').textContent='Quick Add · Open workspace';
  chooseWorkspace();
+ el('status-text').textContent=!UI.bn&&browser?'Quick Add':'Quick Add · Open workspace';
  // A popup may stay open while another window signs out.
  const timer=setInterval(async()=>{
   if(!selected)return clearInterval(timer);

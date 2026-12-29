@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Sumtiko — Quick Add",
-  "version": "2.0.3",
+  "version": "2.0.4",
   "description": "Record entries from any tab in an open Sumtiko workspace. Uses the workspace’s current session and sync settings.",
   "icons": {
     "16": "icons/icon-16.png",

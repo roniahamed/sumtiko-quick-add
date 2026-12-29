@@ -3,6 +3,16 @@
 try{if(document.referrer.startsWith('android-app://com.softnove.sumtiko'))localStorage.setItem('sumtiko:android','1')}catch{}
 const UI=(()=>{
  const bn={
+  "Works in Chrome on a computer, not on a phone.":"কম্পিউটারের Chrome-এ চলে, ফোনে নয়।",
+  "Download the extension (ZIP)":"এক্সটেনশন ডাউনলোড করুন (ZIP)",
+  "How to install it":"যেভাবে ইনস্টল করবেন",
+  "Download the file and unzip it. Keep the folder, because Chrome runs the extension from there.":"ফাইলটি নামিয়ে unzip করুন। ফোল্ডারটি মুছবেন না, Chrome সেখান থেকেই এক্সটেনশনটি চালায়।",
+  "Type chrome://extensions in the address bar of Chrome, press Enter and turn on Developer mode at the top right.":"Chrome-এর ঠিকানার ঘরে chrome://extensions লিখে Enter চাপুন। উপরে ডান দিকে Developer mode চালু করুন।",
+  "Choose Load unpacked and select the unzipped folder.":"Load unpacked চেপে unzip করা ফোল্ডারটি বেছে নিন।",
+  "Sign in to Sumtiko in the same Chrome and keep your workspace open in a tab.":"একই Chrome-এ Sumtiko-তে লগইন করে আপনার ওয়ার্কস্পেস একটি ট্যাবে খোলা রাখুন।",
+  "From any tab, click the Quick Add icon next to the address bar, fill in the entry and save. If you do not see it, open the puzzle icon and pin Quick Add.":"যেকোনো ট্যাব থেকে ঠিকানার ঘরের পাশে Quick Add আইকনে চেপে হিসাব লিখে সেভ করুন। আইকনটি না দেখলে পাজল আইকনে চেপে Quick Add পিন করুন।",
+  "To update later, download the file again, replace what is in the folder, and press the reload button on the Quick Add card in chrome://extensions.":"পরে আপডেট করতে ফাইলটি আবার নামিয়ে ফোল্ডারের পুরোনো ফাইলের জায়গায় নতুনগুলো রাখুন। তারপর chrome://extensions-এ Quick Add-এর কার্ডে রিলোড বোতাম চাপুন।",
+  "Quick Add only works with Sumtiko pages. It cannot read the other websites you visit.":"Quick Add শুধু Sumtiko-র পেজে কাজ করে। আপনার দেখা অন্য ওয়েবসাইট এটি পড়তে পারে না।",
   "Quick Add for Chrome":"Chrome-এর জন্য Quick Add",
   "Record an expense or income while you are on another website. Quick Add saves it to your open Sumtiko workspace. It is free.":"অন্য ওয়েবসাইটে থেকেও আয় বা খরচ লিখুন। Quick Add সেটি আপনার খোলা Sumtiko ওয়ার্কস্পেসে সেভ করে। এটি ফ্রি।",
   "Get the Chrome extension":"Chrome এক্সটেনশনটি নিন",
